@@ -358,13 +358,16 @@ class Cache {
 
         let similarSongs = [];
         if (ui.media.preferSonicSimilarity && server.supports('sonicSimilarity')) {
-            similarSongs = await api.getSonicSimilarTracks(track.id, { count: 50 });
+            similarSongs = await api.getSonicSimilarTracks(track.id, { count: 49 });
         } else {
-            similarSongs = await api.getSimilarSongs2(track.id, { count: 50 });
+            similarSongs = await api.getSimilarSongs2(track.id, { count: 49 });
         }
         for (const songRaw of similarSongs) {
             this.setTrack(songRaw);
         }
+        /* Add track in first position */
+        similarSongs.unshift(track);
+
         /* Create a fake Playlist object from received data */
         const radioPlaylist = {
             id: track.id,
