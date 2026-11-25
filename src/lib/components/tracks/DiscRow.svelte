@@ -13,7 +13,7 @@
                 <FadeImage
                     src={cache.getCoverArt(disc.coverArtId, 64)}
                     alt={disc.displayTitle}
-                    class="rounded-sm object-contain"
+                    class="max-h-full max-w-full rounded object-contain"
                     loading="lazy"
                 />
             </div>
