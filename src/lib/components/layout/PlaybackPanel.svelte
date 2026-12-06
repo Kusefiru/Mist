@@ -4,14 +4,6 @@
     import { audio } from '$lib/audio/manager.svelte';
 
     let { size } = $props();
-
-    function togglePlay() {
-        if (audioState.playing) {
-            audio.pause();
-        } else {
-            audio.resume();
-        }
-    }
 </script>
 
 <div class="flex items-center justify-center gap-2">
@@ -33,7 +25,7 @@
         <SkipBack {size} />
     </button>
     <button
-        onclick={togglePlay}
+        onclick={() => audio.togglePlay()}
         class="rounded bg-primary-10 p-2 text-ink-100 transition-colors hover:bg-primary-20 dark:text-ink-900"
         title={audioState.playing ? 'Pause' : 'Play'}
     >
@@ -53,9 +45,7 @@
     <button
         class="mx-2 rounded p-1 transition-colors hover:bg-surface-30 hover:text-primary-10"
         class:text-primary-10={audioState.repeat > RepeatMode.NONE}
-        onclick={() => {
-            audioState.repeat = (audioState.repeat + 1) % Object.keys(RepeatMode).length;
-        }}
+        onclick={() => audio.cycleRepeat()}
         title="Repeat"
     >
         {#if audioState.repeat == RepeatMode.TRACK}

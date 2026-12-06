@@ -6,6 +6,9 @@ import toast from 'svelte-french-toast';
 import { WebAudioBackend } from './backend/WebAudioBackend';
 
 class AudioManager {
+    // Save volume when toggling mute
+    #volumeBeforeMute = 100;
+
     constructor() {
         // Backend for audio playback
         this.backend = null;
@@ -88,6 +91,19 @@ class AudioManager {
         }
     }
 
+    changeVolume(delta) {
+        this.setVolume(Math.max(0, Math.min(100, audioState.volume + delta)));
+    }
+
+    toggleMute() {
+        if (audioState.volume > 0) {
+            this.#volumeBeforeMute = audioState.volume;
+            this.setVolume(0);
+        } else {
+            this.setVolume(this.#volumeBeforeMute || 100);
+        }
+    }
+
     // Similar to playTrack, but given a specific queue index
     playIndex(index) {
         audioState.index = index - 1;
@@ -132,18 +148,10 @@ class AudioManager {
         navigator.mediaSession.setActionHandler('previoustrack', () => this.previous());
         navigator.mediaSession.setActionHandler('nexttrack', () => this.next());
         navigator.mediaSession.setActionHandler('seekbackward', (details) => {
-            if (this.backend) {
-                const offset = details.seekOffset || 15;
-                const duration = this.backend.getDuration();
-                this.backend.seek(duration - offset / duration);
-            }
+            this.seekBy(-(details.seekOffset || 15))
         });
         navigator.mediaSession.setActionHandler('seekforward', (details) => {
-            if (this.backend) {
-                const offset = details.seekOffset || 15;
-                const duration = this.backend.getDuration();
-                this.backend.seek(duration + offset / duration);
-            }
+            this.seekBy(details.seekOffset || 15)
         });
         navigator.mediaSession.setActionHandler('seekto', (details) => {
             if (details.seekTime !== undefined && this.backend) {
@@ -300,9 +308,30 @@ class AudioManager {
         }
     }
 
+    togglePlay() {
+        if (audioState.playing) {
+            this.pause();
+        } else {
+            this.resume();
+        }
+    }
+
+    cycleRepeat() {
+        audioState.repeat = (audioState.repeat + 1) % Object.keys(RepeatMode).length;
+    }
+
     seek(percent) {
         if (this.backend) {
             this.backend.seek(percent);
+        }
+    }
+
+    seekBy(seconds) {
+        if (this.backend) {
+            const duration = this.backend.getDuration();
+            if (duration) {
+                this.backend.seek((this.backend.getCurrentTime() + seconds) / duration);
+            }
         }
     }
 
