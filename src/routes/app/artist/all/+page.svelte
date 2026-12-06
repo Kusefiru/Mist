@@ -39,7 +39,7 @@
                 {artists.length}
             </div>
         </div>
-        <div class="flex items-center gap-2 text-base font-normal text-ink-900">
+        <div class="flex items-center gap-2">
             Sort by:
             <Select items={sortOptions} bind:value={sortByFunc} />
             <button

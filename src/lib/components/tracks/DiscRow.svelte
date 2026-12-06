@@ -6,7 +6,7 @@
     let { disc } = $props();
 </script>
 
-<div class="my-1 flex h-12 items-center rounded bg-surface-10 px-2 text-ink-900 shadow-surface-50 shadow-sm select-none">
+<div class="my-1 flex h-12 items-center rounded bg-surface-10 px-2 shadow-surface-50 shadow-sm select-none">
     <div class="flex w-[3rem] justify-center">
         {#if disc?.coverArtId}
             <div class="flex size-10 shrink-0 items-center justify-center">
@@ -21,5 +21,5 @@
             <VinylRecord size={'1.5rem'} />
         {/if}
     </div>
-    <span class="pl-2 text-base">{disc.displayTitle}</span>
+    <span class="pl-2 font-semibold">{disc.displayTitle}</span>
 </div>

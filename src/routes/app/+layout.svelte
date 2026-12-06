@@ -131,7 +131,7 @@
                     <SearchBar />
 
                     <div class="flex items-center select-none">
-                        <span class="mr-4 text-lg text-ink-900">{session.username}</span>
+                        <span class="mr-4 text-lg font-semibold">{session.username}</span>
                         <button
                             bind:this={menuButton}
                             class="inline-flex size-[3rem] cursor-pointer items-center justify-center rounded-full outline outline-2 outline-transparent transition-colors hover:outline-primary-20"

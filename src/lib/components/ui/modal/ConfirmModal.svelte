@@ -29,13 +29,13 @@
 >
     <h1 class="mb-4">{title}</h1>
     {#if message}
-        <p class="mb-6 text-base text-ink-800">{message}</p>
+        <p class="mb-6 text-ink-800">{message}</p>
     {/if}
     <div class="flex justify-end gap-3">
         <button
             onclick={onClose}
             disabled={processing}
-            class="rounded px-4 py-1.5 font-medium text-ink-900 transition-colors hover:text-primary-20 disabled:opacity-50"
+            class="rounded px-4 py-1.5 font-medium transition-colors hover:text-primary-20 disabled:opacity-50"
         >
             {cancelLabel}
         </button>

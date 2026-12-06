@@ -34,7 +34,7 @@
 >
     <h1 class="mb-4">Settings</h1>
 
-    <div class="space-y-4 overflow-y-auto px-6 pt-2 pb-6 text-ink-900 select-none">
+    <div class="space-y-4 overflow-y-auto px-6 pt-2 pb-6 select-none">
         <section>
             <div class="mb-2 flex items-center gap-3">
                 <Palette size="2rem" class="text-primary-10" />

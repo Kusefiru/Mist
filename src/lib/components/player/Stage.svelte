@@ -96,7 +96,7 @@
         >
             <button
                 onclick={() => setSelectedStage('cover')}
-                class="flex w-[6rem] cursor-pointer items-center justify-center px-3 py-1.5 text-base transition-colors hover:text-primary-10"
+                class="flex w-[6rem] cursor-pointer items-center justify-center px-3 py-1.5 transition-colors hover:text-primary-10"
                 class:text-primary-10={ui.stage.mode === 'cover'}
             >
                 Cover
@@ -114,7 +114,7 @@
                     {#each coverOptions as option}
                         <button
                             onclick={() => selectCover(option.value)}
-                            class="flex w-full cursor-pointer items-center justify-center rounded px-2 py-1.5 text-center text-base text-ink-900 transition-colors hover:text-primary-10"
+                            class="flex w-full cursor-pointer items-center justify-center rounded px-2 py-1.5 text-center transition-colors hover:text-primary-10"
                             class:text-primary-10={ui.stage.mode === 'cover' &&
                                 ui.stage.cover === option.value}
                         >
@@ -135,7 +135,7 @@
         >
             <button
                 onclick={() => setSelectedStage('visualizer')}
-                class="flex w-[6rem] cursor-pointer items-center justify-center px-3 py-1.5 text-base transition-colors hover:text-primary-10"
+                class="flex w-[6rem] cursor-pointer items-center justify-center px-3 py-1.5 transition-colors hover:text-primary-10"
                 class:text-primary-10={ui.stage.mode === 'visualizer'}
             >
                 Visualizer
@@ -153,7 +153,7 @@
                     {#each visualizerOptions as option}
                         <button
                             onclick={() => selectVisualizer(option.value)}
-                            class="flex w-full cursor-pointer items-center justify-center rounded px-2 py-1.5 text-center text-base text-ink-900 transition-colors hover:text-primary-10"
+                            class="flex w-full cursor-pointer items-center justify-center rounded px-2 py-1.5 text-center transition-colors hover:text-primary-10"
                             class:text-primary-10={ui.stage.mode === 'visualizer' &&
                                 ui.stage.visualizer === option.value}
                         >
@@ -169,7 +169,7 @@
         <!-- Lyrics -->
         <button
             onclick={() => setSelectedStage('lyrics')}
-            class="flex w-[6rem] cursor-pointer items-center justify-center px-3 py-1.5 text-base transition-colors hover:text-primary-10"
+            class="flex w-[6rem] cursor-pointer items-center justify-center px-3 py-1.5 transition-colors hover:text-primary-10"
             class:text-primary-10={ui.stage.mode === 'lyrics'}
         >
             Lyrics

@@ -92,7 +92,7 @@
             <!-- Input Fields -->
             <div class="flex flex-col gap-4">
                 <input
-                    class="w-full rounded border-1 border-transparent bg-surface-10 px-4 py-2 text-ink-900 placeholder-ink-500 transition-colors autofill:bg-transparent autofill:text-ink-900 focus:border-primary-10 focus:outline-none"
+                    class="w-full rounded border-1 border-transparent bg-surface-10 px-4 py-2 placeholder-ink-500 transition-colors autofill:bg-transparent autofill:text-ink-900 focus:border-primary-10 focus:outline-none"
                     bind:value={serverUrl}
                     placeholder="Server URL"
                     disabled={loading}
@@ -100,7 +100,7 @@
                     autocomplete="url"
                 />
                 <input
-                    class="w-full rounded border-1 border-transparent bg-surface-10 px-4 py-2 text-ink-900 placeholder-ink-500 transition-colors autofill:bg-transparent autofill:text-ink-900 focus:border-primary-10 focus:outline-none"
+                    class="w-full rounded border-1 border-transparent bg-surface-10 px-4 py-2 placeholder-ink-500 transition-colors autofill:bg-transparent autofill:text-ink-900 focus:border-primary-10 focus:outline-none"
                     bind:value={username}
                     placeholder="Username"
                     disabled={loading}
@@ -108,7 +108,7 @@
                     autocomplete="username"
                 />
                 <input
-                    class="w-full rounded border-1 border-transparent bg-surface-10 px-4 py-2 text-ink-900 placeholder-ink-500 transition-colors autofill:bg-transparent autofill:text-ink-900 focus:border-primary-10 focus:outline-none"
+                    class="w-full rounded border-1 border-transparent bg-surface-10 px-4 py-2 placeholder-ink-500 transition-colors autofill:bg-transparent autofill:text-ink-900 focus:border-primary-10 focus:outline-none"
                     bind:value={password}
                     type="password"
                     placeholder="Password"

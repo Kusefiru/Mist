@@ -55,7 +55,7 @@
                 {albums.length}
             </div>
         </div>
-        <div class="flex items-center gap-2 text-base text-ink-900">
+        <div class="flex items-center gap-2">
             Sort by:
             <Select items={sortOptions} bind:value={sortByFunc} />
             <button

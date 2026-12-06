@@ -70,7 +70,7 @@
             <button
                 onclick={scrollLeft}
                 disabled={!canScrollLeft}
-                class="rounded p-2 text-ink-900 transition-colors hover:bg-surface-40 hover:text-primary-10 disabled:text-ink-500 disabled:hover:bg-transparent"
+                class="rounded p-2 transition-colors hover:bg-surface-40 hover:text-primary-10 disabled:text-ink-500 disabled:hover:bg-transparent"
                 aria-label="Scroll left"
             >
                 <CaretLeft size={"1.5rem"} weight="bold" />
@@ -78,7 +78,7 @@
             <button
                 onclick={scrollRight}
                 disabled={!canScrollRight}
-                class="rounded p-2 text-ink-900 transition-colors hover:bg-surface-40 hover:text-primary-10 disabled:text-ink-500 disabled:hover:bg-transparent"
+                class="rounded p-2 transition-colors hover:bg-surface-40 hover:text-primary-10 disabled:text-ink-500 disabled:hover:bg-transparent"
                 aria-label="Scroll right"
             >
                 <CaretRight size={"1.5rem"} weight="bold" />

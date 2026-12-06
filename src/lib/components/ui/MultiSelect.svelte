@@ -69,7 +69,7 @@
     class="flex min-w-[10rem] items-center justify-between gap-2 rounded px-3 py-1.5 text-ink-800 transition-colors hover:bg-surface-40 hover:text-primary-10"
     onclick={() => (open = !open)}
 >
-    <span class="text-base">{label}</span>
+    <span>{label}</span>
     <CaretDown size={'1.25rem'} />
 </button>
 
@@ -84,7 +84,7 @@
         {#each items as item}
             <li>
                 <button
-                    class="flex w-full items-center gap-2 truncate rounded px-2 py-1.5 text-base text-ink-900 transition-colors hover:bg-surface-00"
+                    class="flex w-full items-center gap-2 truncate rounded px-2 py-1.5 transition-colors hover:bg-surface-00"
                     onclick={() => onToggle(item.value)}
                 >
                     <input

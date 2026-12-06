@@ -14,7 +14,7 @@
     }
 </script>
 
-<div class="flex items-center justify-center gap-2 text-ink-900">
+<div class="flex items-center justify-center gap-2">
     <button
         class="mx-2 rounded p-1 transition-colors hover:bg-surface-30 hover:text-primary-10"
         class:text-primary-10={audioState.shuffled}

@@ -34,7 +34,7 @@
     {@render cardCover(cache.getCoverArt(item.coverArtId))}
     <div class="z-10 my-2 mr-2 flex flex-1 flex-col justify-end gap-0.5">
         <p
-            class="line-clamp-2 text-xl font-semibold text-ink-900 hover:underline"
+            class="line-clamp-2 text-xl font-semibold hover:underline"
             title={item.name}
         >
             {item.name}

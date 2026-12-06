@@ -82,7 +82,7 @@
                 bind:value={searchQuery}
                 type="text"
                 placeholder="Search..."
-                class="w-full border-none bg-transparent p-0 text-sm text-ink-900 placeholder-ink-500 focus:border-none focus:ring-0 focus:outline-none"
+                class="w-full border-none bg-transparent p-0 text-sm placeholder-ink-500 focus:border-none focus:ring-0 focus:outline-none"
             />
         </div>
         {#if flatItems.length === 0}
@@ -97,7 +97,7 @@
 
         <button
             bind:this={itemRefs[flat]}
-            class="item flex w-full cursor-pointer items-center gap-2 rounded-xs px-2 py-1.5 text-base text-ink-800 transition-colors hover:bg-surface-10 hover:text-primary-10"
+            class="item flex w-full cursor-pointer items-center gap-2 rounded-xs px-2 py-1.5 text-ink-800 transition-colors hover:bg-surface-10 hover:text-primary-10"
             class:active={activeIndex === flat}
             onclick={() => handleAction(action)}
             onpointerenter={() => handleItemPointerEnter(flat)}
@@ -106,7 +106,7 @@
                 <action.icon size="1.25rem" class="shrink-0" />
             {/if}
 
-            <span class="line-clamp-1 flex-1 text-left text-ink-900">
+            <span class="line-clamp-1 flex-1 text-left">
                 {action.label}
             </span>
 

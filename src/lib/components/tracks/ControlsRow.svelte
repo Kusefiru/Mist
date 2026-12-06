@@ -59,7 +59,7 @@
         {#if menuActions?.length > 0}
             <button
                 bind:this={buttonEl}
-                class="cursor-pointer text-ink-900 transition-colors hover:text-primary-10"
+                class="cursor-pointer transition-colors hover:text-primary-10"
                 onclick={(e) => {
                     e.stopPropagation();
                     menu.openFromElement(buttonEl, menuActions);

@@ -20,5 +20,5 @@
             />
         {/if}
     </div>
-    <span class="flex w-full text-base font-medium text-ink-900">{artist.name}</span>
+    <span class="flex w-full font-medium">{artist.name}</span>
 </button>

@@ -15,6 +15,6 @@
 >
     <Icon size={"2rem"} class="shrink-0" />
     {#if text}
-        <span class="truncate text-base">{text}</span>
+        <span class="truncate">{text}</span>
     {/if}
 </svelte:element>

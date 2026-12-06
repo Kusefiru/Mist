@@ -21,7 +21,7 @@
         {/if}
     </div>
     <div class="flex w-full min-w-0 flex-col text-left">
-        <span class="truncate text-base font-medium text-ink-900">{album.name}</span>
+        <span class="truncate font-medium">{album.name}</span>
         <span class="truncate text-sm text-ink-800"
             ><FormattedArtists text={album.artistsStr} artistMap={album.artistIds} /></span
         >

@@ -52,7 +52,7 @@
     <h1 class="mb-4">{isEditing ? 'Edit playlist' : 'New playlist'}</h1>
 
     <div class="flex flex-col gap-2">
-        <label class="block text-base font-medium text-ink-800">Title</label>
+        <label class="block font-medium text-ink-800">Title</label>
         <input
             bind:value={name}
             type="text"
@@ -60,14 +60,14 @@
             disabled={processing}
             class="mb-2 w-full rounded border-2 border-transparent bg-surface-10 px-4 py-2 text-ink-800 placeholder-ink-500 focus-within:border-primary-20 focus:ring-0 focus:outline-none"
         />
-        <label class="block text-base font-medium text-ink-800">Description (optional)</label>
+        <label class="block font-medium text-ink-800">Description (optional)</label>
         <textarea
             bind:value={comment}
             rows="4"
             disabled={processing}
             class="mb-2 w-full resize-y rounded border-2 border-transparent bg-surface-10 px-4 py-2 text-ink-800 placeholder-ink-500 focus-within:border-primary-20 focus:ring-0 focus:outline-none"
         ></textarea>
-        <label class="flex items-center gap-2 text-base font-medium text-ink-800 select-none">
+        <label class="flex items-center gap-2 font-medium text-ink-800 select-none">
             <input
                 type="checkbox"
                 bind:checked={isPublic}
@@ -82,7 +82,7 @@
         <button
             onclick={onClose}
             disabled={processing}
-            class="rounded px-4 py-1.5 font-medium text-ink-900 transition-colors hover:text-primary-20 disabled:opacity-50"
+            class="rounded px-4 py-1.5 font-medium transition-colors hover:text-primary-20 disabled:opacity-50"
         >
             Cancel
         </button>

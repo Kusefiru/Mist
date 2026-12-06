@@ -159,7 +159,7 @@
 
             <div class="fixed bottom-12 left-8 z-30 w-[40%]">
                 {#if currentTrack}
-                    <div class="flex items-end text-ink-900 select-none">
+                    <div class="flex items-end select-none">
                         <div
                             class="flex aspect-square shrink-0 items-center justify-center overflow-hidden transition-[width,height,opacity] ease-out"
                             class:mr-4={!hideCurrentTrackCover}
