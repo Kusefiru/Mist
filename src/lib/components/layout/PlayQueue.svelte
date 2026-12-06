@@ -50,9 +50,9 @@
 </script>
 
 <div class="flex h-full flex-col px-2">
-    <div class="flex h-[4rem] items-center justify-between px-2 text-xl select-none lg:h-[5rem]">
+    <div class="flex h-topbar items-center justify-between px-2 text-xl select-none">
         <div class="flex items-center gap-2">
-            <h3 class="text-xl font-bold text-ink-900">Play queue</h3>
+            <h2>Play queue</h2>
             <div
                 class="rounded bg-primary-20 px-1 text-sm font-semibold text-ink-100 dark:text-ink-900"
             >

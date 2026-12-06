@@ -31,7 +31,7 @@
     });
 </script>
 
-<div class="flex h-[7rem] w-full items-center px-4">
+<div class="flex h-player w-full items-center px-4">
     <!-- Left: Cover Art + Track Info -->
     <div class="flex w-[30%] lg:w-[28%]">
         {#if currentTrack}

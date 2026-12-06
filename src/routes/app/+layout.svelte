@@ -120,14 +120,14 @@
         <!-- Main Content Area -->
         <div class="bg-grain relative flex flex-1 overflow-hidden">
             <!-- Sidebar -->
-            <div class="flex w-[4rem] flex-col select-none lg:w-[5rem]">
+            <div class="flex w-sidebar flex-col select-none">
                 <Sidebar />
             </div>
 
             <!-- Main Panel OR Fullscreen Player -->
             <div class="relative flex min-w-0 flex-1 flex-col bg-surface-30">
                 <!-- Top Bar -->
-                <header class="flex h-[4rem] items-center justify-between px-8 lg:h-[5rem]">
+                <header class="flex h-topbar items-center justify-between px-8">
                     <SearchBar />
 
                     <div class="flex items-center select-none">
@@ -158,7 +158,7 @@
             <!-- Play Queue Sidebar (conditionally rendered) -->
             {#if ui.main.showPlayQueue}
                 <div
-                    class="relative z-30 w-[var(--min-queue-size)] flex-shrink-0"
+                    class="relative z-30 w-queue flex-shrink-0"
                     transition:slide={{ axis: 'x', duration: 200 }}
                 >
                     <PlayQueue />

@@ -23,12 +23,11 @@
 </script>
 
 <div
-    class="flex flex-col rounded bg-surface-40 p-6 shadow-xl shadow-neutral-950/50"
-    style="width: 380px;"
+    class="flex flex-col w-[24rem] rounded bg-surface-40 p-6 shadow-xl shadow-neutral-950/50"
     transition:scale={{ duration: 200, start: 0.95 }}
     onclick={(e) => e.stopPropagation()}
 >
-    <h2 class="mb-2 text-xl font-bold text-ink-900">{title}</h2>
+    <h1 class="mb-4">{title}</h1>
     {#if message}
         <p class="mb-6 text-base text-ink-800">{message}</p>
     {/if}

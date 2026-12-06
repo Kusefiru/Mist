@@ -45,14 +45,11 @@
 </script>
 
 <div
-    class="flex flex-col rounded bg-surface-40 p-6 shadow-xl shadow-neutral-950/50"
-    style="width: 480px;"
+    class="flex flex-col w-[30rem] rounded bg-surface-40 p-6 shadow-xl shadow-neutral-950/50"
     transition:scale={{ duration: 200, start: 0.95 }}
     onclick={(e) => e.stopPropagation()}
 >
-    <h2 class="mb-4 text-xl font-bold text-ink-900">
-        {isEditing ? 'Edit playlist' : 'New playlist'}
-    </h2>
+    <h1 class="mb-4">{isEditing ? 'Edit playlist' : 'New playlist'}</h1>
 
     <div class="flex flex-col gap-2">
         <label class="block text-base font-medium text-ink-800">Title</label>

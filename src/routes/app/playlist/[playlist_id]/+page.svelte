@@ -85,9 +85,7 @@
     <div class="relative z-10 flex flex-col gap-4">
         <ItemHeader item={playlist}>
             {#snippet title()}
-                <h2 class="break-words whitespace-normal">
-                    {playlist.name}
-                </h2>
+                {playlist.name}
             {/snippet}
             {#snippet category()}
                 Playlist

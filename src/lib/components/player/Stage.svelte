@@ -67,7 +67,7 @@
         transition:fade={{ duration: 300 }}
     >
         {#if ui.stage.mode === 'cover'}
-            <div class="flex size-96 items-center justify-center xl:size-128 2xl:size-160">
+            <div class="flex size-96 items-center justify-center">
                 <FadeImage
                     src={cache.getCoverArt(coverArtId, 1024)}
                     alt={currentTrack?.title}

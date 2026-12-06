@@ -3,6 +3,7 @@ import { saveUI, loadUI } from '$lib/db/local';
 
 class UI {
     theme = $state('auto');
+    scale = $state(1);
 
     main = $state({
         showPlayQueue: false
@@ -32,6 +33,7 @@ class UI {
         const saved = loadUI();
         if (saved) {
             this.theme = saved.theme ?? this.theme;
+            this.scale = saved.scale ?? this.scale;
             this.main = { ...this.main, ...saved.main };
             this.media = { ...this.media, ...saved.media };
             this.stage = {...this.stage, ...saved.stage,};
@@ -46,6 +48,7 @@ class UI {
 
         saveUI({
             theme: $state.snapshot(this.theme),
+            scale: $state.snapshot(this.scale),
             main: $state.snapshot(this.main),
             media: $state.snapshot(this.media),
             stage: $state.snapshot(this.stage)

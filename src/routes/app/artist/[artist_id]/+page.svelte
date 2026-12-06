@@ -102,9 +102,7 @@
     <div class="relative z-10 flex flex-col gap-4">
         <ItemHeader item={artist}>
             {#snippet title()}
-                <h2 class="break-words whitespace-normal">
-                    {artist.name}
-                </h2>
+                {artist.name}
             {/snippet}
             {#snippet category()}
                 Artist
@@ -152,7 +150,7 @@
 
         {#if topTrackIds.length > 0}
             <section in:fade={{ duration: 300 }} class="flex flex-col gap-3">
-                <h2 class="flex items-center gap-2 text-xl font-bold text-ink-900">
+                <h2 class="flex items-center gap-2">
                     <MusicNotesSimple size="1.5rem" class="text-primary-10" />
                     Top Tracks
                 </h2>
@@ -171,7 +169,7 @@
 
         {#if albumsSorted.main.length > 0}
             <section in:fade={{ duration: 300 }} class="flex flex-col gap-4">
-                <h2 class="flex items-center gap-2 text-xl font-bold text-ink-900">
+                <h2 class="flex items-center gap-2">
                     <VinylRecord size={'1.5rem'} class="text-primary-10" />
                     <span>Albums</span>
                 </h2>
@@ -185,7 +183,7 @@
 
         {#if albumsSorted.singles.length > 0}
             <section in:fade={{ duration: 300 }} class="flex flex-col gap-4">
-                <h2 class="flex items-center gap-2 text-xl font-bold text-ink-900">
+                <h2 class="flex items-center gap-2">
                     <VinylRecord size={'1.5rem'} class="text-primary-10" />
                     <span>Singles & EPs</span>
                 </h2>
@@ -199,7 +197,7 @@
 
         {#if albumsSorted.others.length > 0}
             <section in:fade={{ duration: 300 }} class="flex flex-col gap-4">
-                <h2 class="flex items-center gap-2 text-xl font-bold text-ink-900">
+                <h2 class="flex items-center gap-2">
                     <VinylRecord size={'1.5rem'} class="text-primary-10" />
                     <span>Others</span>
                 </h2>
@@ -213,7 +211,7 @@
 
         {#if albumsSorted.appears.length > 0}
             <section in:fade={{ duration: 300 }} class="flex flex-col gap-4">
-                <h2 class="flex items-center gap-2 text-xl font-bold text-ink-900">
+                <h2 class="flex items-center gap-2">
                     <VinylRecord size={'1.5rem'} class="text-primary-10" />
                     <span>Appears on</span>
                 </h2>
@@ -227,7 +225,7 @@
 
         {#if similarArtists.length > 0}
             <section in:fade={{ duration: 300 }} class="flex flex-col gap-4">
-                <h2 class="flex items-center gap-2 text-xl font-bold text-ink-900">
+                <h2 class="flex items-center gap-2">
                     <Users size={'1.5rem'} class="text-primary-10" />
                     <span>Similar Artists</span>
                 </h2>

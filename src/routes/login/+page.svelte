@@ -81,13 +81,12 @@
 <div class="fixed inset-0 flex flex-col bg-surface-10">
     <div class="bg-grain flex flex-1 items-center justify-center">
         <div
-            class="flex flex-col rounded bg-surface-50 p-8 shadow-md shadow-surface-50"
-            style="width: 420px;"
+            class="flex flex-col w-[26rem] rounded bg-surface-50 p-8 shadow-md shadow-surface-50"
         >
             <!-- Logo and Title -->
             <div class="mb-8 flex items-center justify-center gap-4">
                 <img src={logo} alt="Mist" class="h-20 w-20" />
-                <h1 class="font-mplus text-4xl font-bold text-ink-100 dark:text-ink-900">Mist</h1>
+                <h1 class="font-mplus">Mist</h1>
             </div>
 
             <!-- Input Fields -->

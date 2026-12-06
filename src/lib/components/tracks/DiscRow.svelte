@@ -21,5 +21,5 @@
             <VinylRecord size={'1.5rem'} />
         {/if}
     </div>
-    <h3 class="pl-2 text-base">{disc.displayTitle}</h3>
+    <span class="pl-2 text-base">{disc.displayTitle}</span>
 </div>

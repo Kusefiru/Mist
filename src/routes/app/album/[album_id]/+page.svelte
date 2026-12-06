@@ -86,10 +86,10 @@
     <div class="relative z-10 flex flex-col gap-3">
         <ItemHeader item={album}>
             {#snippet title()}
-                <h2 class="break-words whitespace-normal">
-                    {album.name}
-                </h2>
-                <h2 class="text-ink-800 italic">{album.version}</h2>
+                {album.name}
+                {#if album.version}
+                    <span class="ml-2 text-xl font-normal text-ink-800 italic">{album.version}</span>
+                {/if}
             {/snippet}
             {#snippet subtitle()}
                 <FormattedArtists text={album.artistsStr} artistMap={album.artistIds} />

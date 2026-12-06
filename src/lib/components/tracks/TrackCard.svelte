@@ -18,19 +18,19 @@
         />
     </div>
     <div class="flex min-w-0 flex-col">
-        <h3 class="truncate text-lg font-semibold" title={track.title}>
+        <p class="truncate text-lg font-semibold" title={track.title}>
             <a href="/app/album/{track.albumId}?t={track.id}" class="hover:underline">
                 {track.title}
             </a>
-        </h3>
-        <h4 class="truncate text-base text-ink-800" title={track.artistsStr}>
+        </p>
+        <p class="truncate text-base text-ink-800" title={track.artistsStr}>
             <FormattedArtists text={track.artistsStr} artistMap={track.artistIds} />
-        </h4>
-        <h4 class="truncate text-base font-semibold text-ink-800" title={track.album}>
+        </p>
+        <p class="truncate text-base font-semibold text-ink-800" title={track.album}>
             <a href="/app/album/{track.albumId}" class="hover:underline">
                 {track.album}
             </a>
-        </h4>
+        </p>
     </div>
     <Star id={track.id} size={"1.5rem"} />
 </div>

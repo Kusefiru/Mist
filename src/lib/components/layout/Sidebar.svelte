@@ -17,7 +17,7 @@
 
 <aside class="flex h-full flex-col overflow-y-auto text-ink-800">
     <div class="mt-2 flex flex-col items-center">
-        <img src={logo} alt="Mist" class="size-[3rem] lg:size-[3.5rem]" />
+        <img src={logo} alt="Mist" class="size-[3rem]" />
     </div>
 
     <div class="flex flex-col items-center gap-2 pt-4">

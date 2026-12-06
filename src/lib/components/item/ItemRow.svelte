@@ -12,8 +12,10 @@
 
     let scrollContainer = $state(null);
     let scrollOffset = $state(0);
-    let cardWidth = $state(remToPx(12));
-    let gap = 12; // gap-3 = 12px
+    let cardWidth = $state(remToPx(parseFloat(
+        getComputedStyle(document.documentElement).getPropertyValue('--card-min')
+    )));
+    let gap = remToPx(0.75);
 
     // Calculate how many cards can fit in the visible area
     let visibleCount = $state(4);
@@ -39,7 +41,9 @@
         if (scrollContainer) {
             const updateDimensions = () => {
                 const containerWidth = scrollContainer.clientWidth;
-                const minCardWidth = remToPx(12);
+                const minCardWidth = $state(remToPx(parseFloat(
+                    getComputedStyle(document.documentElement).getPropertyValue('--card-min')
+                )));
                 const count = Math.floor((containerWidth + gap) / (minCardWidth + gap));
                 visibleCount = Math.max(1, count);
                 cardWidth = (containerWidth - gap * (count - 1)) / count;
@@ -60,9 +64,7 @@
 <div class="relative flex flex-col w-full gap-4">
     <!-- Title and navigation buttons -->
     <div class="flex items-center justify-between gap-2">
-        <h2 class="text-2xl font-bold text-ink-900 select-none">
-            {@render title()}
-        </h2>
+        <h2 class="select-none">{@render title()}</h2>
 
         <div class="flex gap-4">
             <button

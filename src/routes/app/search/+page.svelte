@@ -148,9 +148,9 @@
 
 <div class="relative overflow-auto px-8 pt-4 pb-12">
     <div class="mb-4 flex flex-col gap-4">
-        <h2 class="text-lg font-medium text-ink-900 select-none">
+        <h1 class="select-none">
             Results for <span class="font-semibold">"{query}"</span>
-        </h2>
+        </h1>
 
         <div class="flex space-x-4">
             {#each TYPE_OPTIONS as opt}

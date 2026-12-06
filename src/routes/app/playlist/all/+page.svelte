@@ -33,7 +33,7 @@
 <div class="overflow-auto px-8 pt-2 pb-10">
     <div class="mb-4 flex items-center justify-between">
         <div class="flex items-center gap-2">
-            <h2 class="text-2xl font-bold text-ink-900">Playlists</h2>
+            <h1>Playlists</h1>
             <div
                 class="rounded bg-primary-20 px-1 text-sm font-semibold text-ink-100 select-none dark:text-ink-900"
             >

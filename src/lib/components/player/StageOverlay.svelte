@@ -161,12 +161,11 @@
                 {#if currentTrack}
                     <div class="flex items-end text-ink-900 select-none">
                         <div
-                            class="flex aspect-square shrink-0 items-center justify-center overflow-hidden transition-[width,height,opacity] ease-out
-                                   [--cover-size:8rem] xl:[--cover-size:10rem] 2xl:[--cover-size:12rem]"
+                            class="flex aspect-square shrink-0 items-center justify-center overflow-hidden transition-[width,height,opacity] ease-out"
                             class:mr-4={!hideCurrentTrackCover}
                             class:opacity-0={hideCurrentTrackCover}
-                            style:height={hideCurrentTrackCover ? '0px' : 'var(--cover-size)'}
-                            style:width={hideCurrentTrackCover ? '0px' : 'var(--cover-size)'}
+                            style:height={hideCurrentTrackCover ? '0px' : '12rem'}
+                            style:width={hideCurrentTrackCover ? '0px' : '12rem'}
                         >
                             <FadeImage
                                 src={currentCoverUrl}
@@ -176,19 +175,19 @@
                         </div>
                         <div class="flex min-w-0 flex-col">
                             <span
-                                class="truncate text-2xl font-bold xl:text-4xl"
+                                class="truncate text-2xl font-bold"
                                 title={currentTrack.title}
                             >
                                 {currentTrack.title}
                             </span>
                             <span
-                                class="truncate text-xl font-semibold text-ink-800 xl:text-2xl"
+                                class="truncate text-xl font-semibold text-ink-800"
                                 title={currentTrack.artistsStr}
                             >
                                 {currentTrack.artistsStr}
                             </span>
                             <span
-                                class="font-base truncate text-xl text-ink-700 xl:text-2xl"
+                                class="font-base truncate text-xl text-ink-700"
                                 title={currentTrack.album}
                             >
                                 {currentTrack.album}
@@ -266,7 +265,7 @@
 
             {#if ui.stage.showPlayQueue && showControls}
                 <div
-                    class="fixed top-8 right-6 bottom-26 z-40 m-2 w-[var(--min-queue-size)] rounded bg-surface-50/70 pb-2"
+                    class="fixed top-8 right-6 bottom-26 z-40 m-2 w-queue rounded bg-surface-50/70 pb-2"
                     transition:fly={{ x: 380, duration: 300, easing: cubicOut }}
                 >
                     <PlayQueue />

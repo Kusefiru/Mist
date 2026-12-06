@@ -8,7 +8,7 @@
     } = $props();
 </script>
 
-<div class="grid grid-cols-[repeat(auto-fill,minmax(12rem,1fr))] gap-3 pb-4">
+<div class="grid grid-cols-[repeat(auto-fill,minmax(var(--card-min),1fr))] gap-3 pb-4">
     {#each items as item}
         {#key item.id}
             <a href={getHref(item)}>

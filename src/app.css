@@ -3,19 +3,59 @@
 
 @variant dark (&:where(.dark, .dark *));
 
+@theme {
+    /* Layout elements */
+    --spacing-topbar: 4.5rem;
+    --spacing-sidebar: 5rem;
+    --spacing-player: 7rem;
+    --spacing-queue: 24rem;
+    --spacing-cover-header: 14rem;
+
+    --container-header-4col: 64rem;
+}
+
+@layer base {
+    :root {
+        --ui-scale: 1;
+        font-size: calc(clamp(75%, 42.3% + 0.48vw, 112.5%) * var(--ui-scale, 1));
+
+        font-family: "Figtree", "Noto Sans JP", "Noto Sans Symbols", Avenir, Helvetica, Arial, sans-serif;
+        line-height: 1.5;
+        font-weight: 400;
+
+        color: var(--ink-900);
+        background-color: var(--surface-30);
+
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+
+        --card-min: 12rem;
+    }
+
+    h1 {
+        @apply text-2xl font-bold;
+    }
+
+    h2 {
+        @apply text-xl font-bold;
+    }
+
+    h3 {
+        @apply text-lg font-semibold;
+    }
+
+    /* Special scaling for smaller screens */
+    @media (max-width: 1000px) {
+        :root {
+            --card-min: 8rem;
+        }
+    }
+}
+
 :root {
-    font-family: "Figtree", "Noto Sans JP", "Noto Sans Symbols", Avenir, Helvetica, Arial, sans-serif;
-    line-height: 1.5;
-    font-weight: 400;
-
     color-scheme: light;
-    color: rgba(255, 255, 255, 0.87);
-    background-color: #242424;
-
-    font-synthesis: none;
-    text-rendering: optimizeLegibility;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
 
     /* Colors (Light theme) */
     --ink-100: oklch(98% 0.002 258);
@@ -63,7 +103,7 @@
     --yellow-10: oklch(78.5% 0.165 102);
 }
 
-@theme {
+@theme inline {
     --color-ink-100: var(--ink-100);
     --color-ink-200: var(--ink-200);
     --color-ink-300: var(--ink-300);
@@ -83,114 +123,44 @@
     --color-primary-10: var(--primary-10);
     --color-primary-20: var(--primary-20);
     --color-yellow-10: var(--yellow-10);
-    --font-mplus: "M PLUS Rounded 1c", sans-serif; 
+    --font-mplus: "M PLUS Rounded 1c", sans-serif;
     --default-transition-duration: 300ms;
-
-    /* Override default breakpoints */
-    --breakpoint-sm: 68rem;
-    --breakpoint-md: 84rem;
-    --breakpoint-lg: 100rem;
-    --breakpoint-xl: 116rem;
-    --breakpoint-2xl: 132rem;
-
-    /* Container sizes */
-    --container-header-4col: 64rem;
 }
 
-@layer base {
-  :root {
-    font-size: 12px;
-    --min-queue-size: 18rem;
-    --fs-min-cover-size: 220px;
-  }
-
-  @media (min-width: theme(--breakpoint-sm)) {
-    :root {
-      font-size: 14px;
-      --min-queue-size: 20rem;
-      --fs-min-cover-size: 280px;
-    }
-  }
-
-  @media (min-width: theme(--breakpoint-md)) {
-    :root {
-      font-size: 15px;
-      --min-queue-size: 22rem;
-      --fs-min-cover-size: 280px;
-    }
-  }
-
-  @media (min-width: theme(--breakpoint-lg)) {
-    :root {
-      font-size: 16px;
-      --min-queue-size: 25rem;
-      --fs-min-cover-size: 420px;
-    }
-  }
-
-  @media (min-width: theme(--breakpoint-2xl)) {
-    :root {
-      --min-queue-size: 28rem;
-      --fs-min-cover-size: 500px;
-    }
-  }
-}
-
+html,
 body {
+    height: 100%;
     margin: 0;
-    display: flex;
-    place-items: center;
-    min-width: 320px;
-    min-height: 100vh;
-}
-
-h1 {
-    font-size: 3.2em;
-    line-height: 1.1;
-}
-
-.card {
-    padding: 2em;
-}
-
-#app {
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 2rem;
-    text-align: center;
-}
-
-html, body, #app {
-  height: 100%;
-  margin: 0;
 }
 
 .bg-grain {
-  position: relative;
+    position: relative;
 }
 
 .bg-grain::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
 
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='noise'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23noise)' /></svg>");
-  background-size: 32px 32px;
-  background-repeat: repeat;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='noise'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23noise)' /></svg>");
+    background-size: 32px 32px;
+    background-repeat: repeat;
 
-  opacity: 0.2;
-  mix-blend-mode: overlay;
+    opacity: 0.2;
+    mix-blend-mode: overlay;
 }
 
 /* Hide scrollbar in Chrome, Safari, and Opera */
 .no-scrollbar::-webkit-scrollbar {
-  display: none;
+    display: none;
 }
 
 /* Hide scrollbar in IE, Edge, and Firefox */
 .no-scrollbar {
-  -ms-overflow-style: none; /* IE and Edge */
-  scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none;
+    /* IE and Edge */
+    scrollbar-width: none;
+    /* Firefox */
 }
