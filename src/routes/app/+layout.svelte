@@ -1,15 +1,14 @@
 <!-- src/routes/app/+layout.svelte -->
 <script>
     import { ArrowClockwise, SignOut } from 'phosphor-svelte';
+    import { afterNavigate, beforeNavigate, goto } from '$app/navigation';
+
+    import { globalShortcuts } from '$lib/actions/shortcuts';
     import { session } from '$lib/stores/auth.svelte.js';
     import { ui } from '$lib/stores/ui.svelte.js';
     import { getAvatar, getUser } from '$lib/opensubsonic/api';
     import { database } from '$lib/db/index';
     import { audioState } from '$lib/stores/audio.svelte';
-    import { afterNavigate, beforeNavigate, goto } from '$app/navigation';
-    import { onMount } from 'svelte';
-    import { slide } from 'svelte/transition';
-    import toast from 'svelte-french-toast';
 
     import MenuPortal from '$lib/components/ui/menu/MenuPortal.svelte';
     import FadeImage from '$lib/components/ui/FadeImage.svelte';
@@ -22,6 +21,10 @@
     import { audio } from '$lib/audio/manager.svelte.js';
     import { cache } from '$lib/stores/cache.svelte.js';
     import { menu } from '$lib/stores/menu.svelte.js';
+
+    import { onMount } from 'svelte';
+    import { slide } from 'svelte/transition';
+    import toast from 'svelte-french-toast';
 
     let { data, children } = $props();
     let avatar = $state(null);
@@ -116,7 +119,10 @@
 {#if !cache.initialized}
     <SplashScreen />
 {:else}
-    <div class="fixed inset-0 flex flex-col bg-surface-50">
+    <div
+        use:globalShortcuts
+        class="fixed inset-0 flex flex-col bg-surface-50"
+    >
         <!-- Main Content Area -->
         <div class="bg-grain relative flex flex-1 overflow-hidden">
             <!-- Sidebar -->

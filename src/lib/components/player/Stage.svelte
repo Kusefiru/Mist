@@ -9,7 +9,7 @@
     import FadeImage from '$lib/components/ui/FadeImage.svelte';
     import Lyrics from './Lyrics.svelte';
     import Visualizer from './Visualizer.svelte';
-    import { ui } from '$lib/stores/ui.svelte';
+    import { ui, COVER_OPTIONS, VISUALIZER_OPTIONS } from '$lib/stores/ui.svelte';
 
     let { showControls } = $props();
 
@@ -28,15 +28,8 @@
         return currentTrack?.coverArtId;
     });
 
-    const coverOptions = [
-        { value: 'track', label: 'Track' },
-        { value: 'album', label: 'Album' },
-        { value: 'artist', label: 'Artist' }
-    ];
-
-    const visualizerOptions = [{ value: 'bar', label: 'Bars', component: BarVisualizer }];
     const visualizer = $derived(
-        visualizerOptions.find((v) => v.value === ui.stage.visualizer)?.component ?? BarVisualizer
+        VISUALIZER_OPTIONS.find((v) => v.value === ui.stage.visualizer)?.component ?? BarVisualizer
     );
 
     let hoveringCover = $state(false);
@@ -112,7 +105,7 @@
                         easing: cubicOut
                     }}
                 >
-                    {#each coverOptions as option}
+                    {#each COVER_OPTIONS as option}
                         <button
                             onclick={() => selectCover(option.value)}
                             class="flex w-full cursor-pointer items-center justify-center rounded px-2 py-1.5 text-center transition-colors hover:text-primary-10"
@@ -151,7 +144,7 @@
                         easing: cubicOut
                     }}
                 >
-                    {#each visualizerOptions as option}
+                    {#each VISUALIZER_OPTIONS as option}
                         <button
                             onclick={() => selectVisualizer(option.value)}
                             class="flex w-full cursor-pointer items-center justify-center rounded px-2 py-1.5 text-center transition-colors hover:text-primary-10"

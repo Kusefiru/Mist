@@ -1,6 +1,7 @@
 <script>
     import { CaretLeft, CornersIn, CornersOut, Queue } from 'phosphor-svelte';
     import { cache } from '$lib/stores/cache.svelte';
+    import { stageShortcuts } from '$lib/actions/shortcuts';
     import { audio } from '$lib/audio/manager.svelte.js';
     import { audioState } from '$lib/stores/audio.svelte';
     import { ui } from '$lib/stores/ui.svelte';
@@ -108,6 +109,9 @@
 
 <div
     bind:this={fullscreenElement}
+    use:stageShortcuts={{
+        onActivity: resetHideControlsTimer
+    }}
     class="absolute inset-0 flex flex-col bg-surface-10"
     onmousemove={resetHideControlsTimer}
     onclick={resetHideControlsTimer}
