@@ -6,6 +6,7 @@
         PUBLIC_VERSION_TAG,
         PUBLIC_VERSION_TYPE
     } from '$env/static/public';
+    import SliderTicked from '$lib/components/ui/SliderTicked.svelte';
     import Select from '$lib/components/ui/Select.svelte';
     import { ui } from '$lib/stores/ui.svelte';
     import { server } from '$lib/stores/server.svelte';
@@ -15,6 +16,8 @@
         { value: 'light', label: 'Light' },
         { value: 'dark', label: 'Dark' }
     ];
+
+    const SCALE_TICKS = [0.75, 0.9, 1, 1.1, 1.25, 1.5];
 
     const versionHref =
         PUBLIC_VERSION_TYPE === 'release' || PUBLIC_VERSION_TYPE === 'prerelease'
@@ -45,6 +48,17 @@
                 <span>Theme</span>
                 <div class="flex w-56 justify-end">
                     <Select items={themeOptions} bind:value={ui.theme} />
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between px-8 py-4">
+                <span>Interface scale</span>
+                <div class="w-64">
+                    <SliderTicked
+                        bind:value={ui.scale}
+                        ticks={SCALE_TICKS}
+                        format={(v) => `${Math.round(v * 100)}%`}
+                    />
                 </div>
             </div>
         </section>

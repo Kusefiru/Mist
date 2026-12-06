@@ -20,6 +20,10 @@
     });
 
     $effect(() => {
+        document.documentElement.style.setProperty('--ui-scale', ui.scale);
+    });
+
+    $effect(() => {
         // Access properties to track them
         ui.theme;
         ui.main.showPlayQueue;
