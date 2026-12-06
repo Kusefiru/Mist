@@ -8,7 +8,7 @@
     line-height: 1.5;
     font-weight: 400;
 
-    color-scheme: light dark;
+    color-scheme: light;
     color: rgba(255, 255, 255, 0.87);
     background-color: #242424;
 
@@ -18,69 +18,71 @@
     -moz-osx-font-smoothing: grayscale;
 
     /* Colors (Light theme) */
-    --color-ink-100: oklch(98% 0.002 258);
-    --color-ink-200: oklch(88% 0.004 258);
-    --color-ink-300: oklch(74% 0.008 258);
-    --color-ink-400: oklch(66% 0.011 258);
-    --color-ink-500: oklch(56% 0.013 258);
-    --color-ink-600: oklch(44% 0.015 258);
-    --color-ink-700: oklch(32% 0.017 258);
-    --color-ink-800: oklch(22% 0.018 258);
-    --color-ink-900: oklch(14% 0.015 258);
-    --color-surface-00: oklch(98.0% 0.004 258);
-    --color-surface-10: oklch(94.0% 0.009 258);
-    --color-surface-20: oklch(89.5% 0.014 258);
-    --color-surface-30: oklch(85.5% 0.020 258);
-    --color-surface-40: oklch(77.5% 0.027 258);
-    --color-surface-50: oklch(70.5% 0.034 258);
-    --color-surface-60: oklch(59.5% 0.043 258);
-    --color-primary-10: oklch(48.5% 0.142 21);
-    --color-primary-20: oklch(41.0% 0.138 21);
-    --color-yellow-10: oklch(75.5% 0.150 104);
+    --ink-100: oklch(98% 0.002 258);
+    --ink-200: oklch(88% 0.004 258);
+    --ink-300: oklch(74% 0.008 258);
+    --ink-400: oklch(66% 0.011 258);
+    --ink-500: oklch(56% 0.013 258);
+    --ink-600: oklch(44% 0.015 258);
+    --ink-700: oklch(32% 0.017 258);
+    --ink-800: oklch(22% 0.018 258);
+    --ink-900: oklch(14% 0.015 258);
+    --surface-00: oklch(98.0% 0.004 258);
+    --surface-10: oklch(94.0% 0.009 258);
+    --surface-20: oklch(89.5% 0.014 258);
+    --surface-30: oklch(85.5% 0.020 258);
+    --surface-40: oklch(77.5% 0.027 258);
+    --surface-50: oklch(70.5% 0.034 258);
+    --surface-60: oklch(59.5% 0.043 258);
+    --primary-10: oklch(48.5% 0.142 21);
+    --primary-20: oklch(41.0% 0.138 21);
+    --yellow-10: oklch(75.5% 0.150 104);
 }
 
 :root.dark {
-    --color-ink-100: oklch(14% 0.015 258);
-    --color-ink-200: oklch(22% 0.018 258);
-    --color-ink-300: oklch(32% 0.017 258);
-    --color-ink-400: oklch(44% 0.015 258);
-    --color-ink-500: oklch(56% 0.013 258);
-    --color-ink-600: oklch(66% 0.011 258);
-    --color-ink-700: oklch(74% 0.008 258);
-    --color-ink-800: oklch(88% 0.004 258);
-    --color-ink-900: oklch(98% 0.002 258);
-    --color-surface-00: oklch(44.5% 0.052 258);
-    --color-surface-10: oklch(38.0% 0.041 258);
-    --color-surface-20: oklch(31.5% 0.034 258);
-    --color-surface-30: oklch(25.5% 0.027 258);
-    --color-surface-40: oklch(22.0% 0.021 258);
-    --color-surface-50: oklch(16.5% 0.016 258);
-    --color-surface-60: oklch(12.0% 0.012 258);
-    --color-primary-10: oklch(62.5% 0.142 14);
-    --color-primary-20: oklch(52.0% 0.138 14);
-    --color-yellow-10: oklch(78.5% 0.165 102);
+    color-scheme: dark;
+
+    --ink-100: oklch(14% 0.015 258);
+    --ink-200: oklch(22% 0.018 258);
+    --ink-300: oklch(32% 0.017 258);
+    --ink-400: oklch(44% 0.015 258);
+    --ink-500: oklch(56% 0.013 258);
+    --ink-600: oklch(66% 0.011 258);
+    --ink-700: oklch(74% 0.008 258);
+    --ink-800: oklch(88% 0.004 258);
+    --ink-900: oklch(98% 0.002 258);
+    --surface-00: oklch(44.5% 0.052 258);
+    --surface-10: oklch(38.0% 0.041 258);
+    --surface-20: oklch(31.5% 0.034 258);
+    --surface-30: oklch(25.5% 0.027 258);
+    --surface-40: oklch(22.0% 0.021 258);
+    --surface-50: oklch(16.5% 0.016 258);
+    --surface-60: oklch(12.0% 0.012 258);
+    --primary-10: oklch(62.5% 0.142 14);
+    --primary-20: oklch(52.0% 0.138 14);
+    --yellow-10: oklch(78.5% 0.165 102);
 }
 
 @theme {
-    --color-ink-100: --var(--color-ink-100);
-    --color-ink-200: --var(--color-ink-200);
-    --color-ink-300: --var(--color-ink-300);
-    --color-ink-400: --var(--color-ink-400);
-    --color-ink-500: --var(--color-ink-500);
-    --color-ink-600: --var(--color-ink-600);
-    --color-ink-700: --var(--color-ink-700);
-    --color-ink-800: --var(--color-ink-800);
-    --color-ink-900: --var(--color-ink-900);
-    --color-surface-00: var(--color-surface-00);
-    --color-surface-10: var(--color-surface-10);
-    --color-surface-20: var(--color-surface-20);
-    --color-surface-30: var(--color-surface-30);
-    --color-surface-40: var(--color-surface-40);
-    --color-surface-50: var(--color-surface-50);
-    --color-surface-60: var(--color-surface-60);
-    --color-primary-10: var(--color-primary-10);
-    --color-primary-20: var(--color-primary-20);
-    --color-yellow-10: var(--color-yellow-10);
+    --color-ink-100: var(--ink-100);
+    --color-ink-200: var(--ink-200);
+    --color-ink-300: var(--ink-300);
+    --color-ink-400: var(--ink-400);
+    --color-ink-500: var(--ink-500);
+    --color-ink-600: var(--ink-600);
+    --color-ink-700: var(--ink-700);
+    --color-ink-800: var(--ink-800);
+    --color-ink-900: var(--ink-900);
+    --color-surface-00: var(--surface-00);
+    --color-surface-10: var(--surface-10);
+    --color-surface-20: var(--surface-20);
+    --color-surface-30: var(--surface-30);
+    --color-surface-40: var(--surface-40);
+    --color-surface-50: var(--surface-50);
+    --color-surface-60: var(--surface-60);
+    --color-primary-10: var(--primary-10);
+    --color-primary-20: var(--primary-20);
+    --color-yellow-10: var(--yellow-10);
     --font-mplus: "M PLUS Rounded 1c", sans-serif; 
     --default-transition-duration: 300ms;
 
