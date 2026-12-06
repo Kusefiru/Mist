@@ -1,5 +1,16 @@
 import { browser } from '$app/environment';
 import { saveUI, loadUI } from '$lib/db/local';
+import { BarVisualizer } from '$lib/visualizers/bar';
+
+export const COVER_OPTIONS = [
+    { value: 'track', label: 'Track' },
+    { value: 'album', label: 'Album' },
+    { value: 'artist', label: 'Artist' }
+];
+
+export const VISUALIZER_OPTIONS = [
+    { value: 'bar', label: 'Bars', component: BarVisualizer }
+];
 
 class UI {
     theme = $state('auto');
@@ -53,6 +64,15 @@ class UI {
             media: $state.snapshot(this.media),
             stage: $state.snapshot(this.stage)
         });
+    }
+
+    cycleCover() {
+        if (this.stage.mode !== 'cover') {
+            this.stage.mode = 'cover';
+            return;
+        }
+        const i = COVER_OPTIONS.findIndex((o) => o.value === this.stage.cover);
+        this.stage.cover = COVER_OPTIONS[(i + 1) % COVER_OPTIONS.length].value;
     }
 }
 
