@@ -7,6 +7,7 @@
     import { BarVisualizer } from '$lib/visualizers/bar';
 
     import FadeImage from '$lib/components/ui/FadeImage.svelte';
+    import Lyrics from './Lyrics.svelte';
     import Visualizer from './Visualizer.svelte';
     import { ui } from '$lib/stores/ui.svelte';
 
@@ -77,7 +78,7 @@
         {:else if ui.stage.mode === 'visualizer'}
             <Visualizer visualizerClass={visualizer} />
         {:else if ui.stage.mode === 'lyrics'}
-            <div class="text-xl font-medium text-ink-800 select-none">Lyrics coming soon.</div>
+            <Lyrics track={currentTrack} />
         {/if}
     </div>
 {/key}

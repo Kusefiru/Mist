@@ -139,9 +139,9 @@
 
         <Stage {showControls} />
 
-        <div class="bg-grain absolute inset-0 z-15"></div>
+        <div class="bg-grain pointer-events-none absolute inset-0 z-15"></div>
 
-        <div class="absolute inset-0 z-20">
+        <div class="pointer-events-none absolute inset-0 z-20 [&>*]:pointer-events-auto">
             {#if showControls}
                 <div
                     class="fixed top-8 left-8 z-30 flex items-center gap-2"

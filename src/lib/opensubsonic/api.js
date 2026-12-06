@@ -103,6 +103,16 @@ export async function getIndexes(musicFolderId, isModifiedSince) {
     return reply?.indexes;
 }
 
+export async function getLyrics(artist, title) {
+    const reply = await ask('getLyrics.view', { artist, title });
+    return reply?.lyrics;
+}
+
+export async function getLyricsBySongId(id) {
+    const reply = await ask('getLyricsBySongId.view', { id });
+    return reply?.lyricsList?.structuredLyrics || [];
+}
+
 export async function getMusicDirectory(id) {
     const reply = await ask('getMusicDirectory.view', { id });
     return reply?.directory;
