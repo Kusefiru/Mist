@@ -4,6 +4,8 @@
     import { stageShortcuts } from '$lib/actions/shortcuts';
     import { audio } from '$lib/audio/manager.svelte.js';
     import { audioState } from '$lib/stores/audio.svelte';
+    import { menu } from '$lib/stores/menu.svelte';
+    import { modal } from '$lib/stores/modal.svelte';
     import { ui } from '$lib/stores/ui.svelte';
     import { formatDuration } from '$lib/utils/format';
 
@@ -14,7 +16,7 @@
     import Stage from './Stage.svelte';
     import PlayQueue from '$lib/components/layout/PlayQueue.svelte';
 
-    import { onMount } from 'svelte';
+    import { onMount, untrack } from 'svelte';
     import { fly, fade, scale } from 'svelte/transition';
     import { cubicOut } from 'svelte/easing';
 
@@ -23,8 +25,8 @@
     let fullscreenElement = $state(null);
     let isInBrowserFullscreen = $state(false);
     let showControls = $state(true);
-    let hideControlsTimeout = $state(null);
     let visualizerContainer = $state(null);
+    let hideControlsTimeout;
 
     // If current track cover should appear
     const hideCurrentTrackCover = $derived(ui.stage.mode === 'cover' && ui.stage.cover === 'track');
@@ -56,17 +58,31 @@
         }
     }
 
+    /* Prevent controls from hiding when a menu or modal is open */
+    const controlsLocked = $derived(menu.visible || !!modal.component);
+
     function resetHideControlsTimer() {
         showControls = true;
+        clearTimeout(hideControlsTimeout);
 
-        if (hideControlsTimeout) {
-            clearTimeout(hideControlsTimeout);
+        if (controlsLocked) {
+            return;
         }
 
         hideControlsTimeout = setTimeout(() => {
             showControls = false;
         }, 3000);
     }
+
+    /* Restart timer when menu or modal are closed */
+    $effect(() => {
+        if (controlsLocked) {
+            clearTimeout(hideControlsTimeout);
+            showControls = true;
+        } else {
+            untrack(resetHideControlsTimer);
+        }
+    });
 
     onMount(() => {
         if (visualizerContainer) {
