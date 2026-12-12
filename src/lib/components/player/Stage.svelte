@@ -98,7 +98,7 @@
 
             {#if hoveringCover}
                 <div
-                    class="absolute top-full right-0 z-10 w-[6rem] rounded bg-surface-10/70"
+                    class="absolute top-full right-0 z-10 w-[6rem] rounded bg-surface-50/70"
                     transition:fly={{
                         y: -6,
                         duration: 200,
@@ -137,7 +137,7 @@
 
             {#if hoveringVisualizer}
                 <div
-                    class="absolute top-full right-0 z-10 w-[6rem] rounded bg-surface-10/70"
+                    class="absolute top-full right-0 z-10 w-[6rem] rounded bg-surface-50/70"
                     transition:fly={{
                         y: -6,
                         duration: 200,
