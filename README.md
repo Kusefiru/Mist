@@ -12,8 +12,8 @@ A modern, desktop-focused web client for OpenSubsonic-compatible music servers.
 - Client only, no offline mode: everything runs in your browser
 - Scrobble tracks to your server
 - Create, edit and delete playlists
-- Light and Dark themes support
-- Immersive fullscreen mode
+- Light and Dark themes, UI scaling
+- Immersive fullscreen with visualizer and lyrics support
 
 ## Screenshots
 
@@ -79,6 +79,31 @@ You can also instead run the [included Python script](./run_server.py), assuming
 
 > **Note:** This script uses Python basic HTTP server, see [security considerations](https://docs.python.org/3/library/http.server.html#security-considerations).
 
+## Options and usage
+
+### Keyboard Shortcuts
+
+Mist comes with the following keyboard controls for smoother usage:
+
+| Key | Action | Conditions |
+|:---:|--------|------------|
+| `Space` | Play / Pause | |
+| `ArrowLeft` | Seek backward by 5s | |
+| `ArrowRight` | Seek forward by 5s | |
+| `Shift` + `ArrowLeft` | Previous track | |
+| `Shift` + `ArrowRight` | Next track | |
+| `m` | Mute / Unmute | |
+| `ArrowUp` | Increase volume by 5% | *Only in Stage mode* |
+| `ArrowDown` | Decrease volume by 5% | *Only in Stage mode* |
+| `s` | Toggle shuffle | |
+| `r` | Cycle repeat mode | |
+| `p` | Show / Hide queue | |
+| `i` | Enter / Exit Stage mode | |
+| `c` | Switch to Cover / Cycle artwork | *Only in Stage mode* |
+| `v` | Switch to Visualizer | *Only in Stage mode* |
+| `l` | Switch to Lyrics | *Only in Stage mode* |
+
+
 ## Support
 
 Mist works with any server implementing the [OpenSubsonic API](https://opensubsonic.netlify.app/).
@@ -95,7 +120,6 @@ If you encounter a problem with a specific server, please open an issue.
 This is a non exhaustive list of features planned for future releases:
 
 - Multi-server support
-- Lyrics support
 - Internet radios support
 - Podcasts support
 - Jukebox support
