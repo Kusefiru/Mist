@@ -25,6 +25,7 @@ export class Album extends Base {
         this.compilation = data.compilation;
         this.explicit = data.explicit;
         this.labels = data.labels;
+        this.genres = data.genres;
         // Metadata
         this.created = data.created;
         this.coverArtId = data.coverArtId;
@@ -98,6 +99,7 @@ export class Album extends Base {
             compilation: data.isCompilation || false,
             explicit: data.explicitStatus || "",
             labels: data.recordLabels?.map(l => l.name) || [],
+            genres: data.genres?.map(g => g.name) ?? data.genre ?? "",
             // Metadata
             coverArtId: data.coverArt || "",
             created: data.created,

@@ -67,7 +67,7 @@
                 <p class="text-xl">{@render subtitle()}</p>
             {/if}
             {#if details}
-                <p class="truncate text-lg font-semibold">{@render details()}</p>
+                <p class="text-lg font-semibold">{@render details()}</p>
             {/if}
         </div>
         <div class="absolute right-6 bottom-4 z-10 flex items-center gap-4 text-ink-800">

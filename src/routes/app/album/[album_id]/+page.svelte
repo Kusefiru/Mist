@@ -6,6 +6,7 @@
     import ItemHeader from '$lib/components/item/ItemHeader.svelte';
     import ControlsRow from '$lib/components/tracks/ControlsRow.svelte';
     import TrackList from '$lib/components/tracks/TrackList.svelte';
+    import Badge from '$lib/components/ui/Badge.svelte';
     import FormattedArtists from '$lib/components/ui/FormattedArtists.svelte';
     import { buildAddToPlaylistGroup } from '$lib/components/ui/menu/actions/playlist';
     import { cache } from '$lib/stores/cache.svelte';
@@ -98,12 +99,21 @@
                 {album.typeStr}
             {/snippet}
             {#snippet details()}
-                {#if !album.hasSameReleaseDate}
-                    {album.originalDateStr} • Released {album.releaseDateStr} 
-                {:else}
-                    {album.releaseDateStr} 
+                <div class="truncate">
+                    {#if !album.hasSameReleaseDate}
+                        {album.originalDateStr} • Released {album.releaseDateStr} 
+                    {:else}
+                        {album.releaseDateStr} 
+                    {/if}
+                    • {album.songCount} tracks • {formatDurationReadable(album.duration)}
+                </div>
+                {#if album.genres}
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        {#each album.genres as genre}
+                            <Badge text={genre} />
+                        {/each}
+                    </div>
                 {/if}
-                • {album.songCount} tracks • {formatDurationReadable(album.duration)}
             {/snippet}
         </ItemHeader>
 
