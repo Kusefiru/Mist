@@ -17,7 +17,8 @@ class UI {
     scale = $state(1);
 
     main = $state({
-        showPlayQueue: false
+        showPlayQueue: false,
+        sidebarExpanded: false
     });
 
     media = $state({

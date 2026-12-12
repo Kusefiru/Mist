@@ -1,17 +1,13 @@
 <!-- src/routes/app/+layout.svelte -->
 <script>
-    import { ArrowClockwise, SignOut } from 'phosphor-svelte';
     import { afterNavigate, beforeNavigate, goto } from '$app/navigation';
 
+    import logo from '$lib/assets/logo.svg';
     import { globalShortcuts } from '$lib/actions/shortcuts';
-    import { session } from '$lib/stores/auth.svelte.js';
     import { ui } from '$lib/stores/ui.svelte.js';
-    import { getAvatar, getUser } from '$lib/opensubsonic/api';
-    import { database } from '$lib/db/index';
     import { audioState } from '$lib/stores/audio.svelte';
 
     import MenuPortal from '$lib/components/ui/menu/MenuPortal.svelte';
-    import FadeImage from '$lib/components/ui/FadeImage.svelte';
     import StageOverlay from '$lib/components/player/StageOverlay.svelte';
     import Sidebar from '$lib/components/layout/Sidebar.svelte';
     import Player from '$lib/components/player/BottomPlayer.svelte';
@@ -20,45 +16,14 @@
     import SplashScreen from '$lib/components/layout/SplashScreen.svelte';
     import { audio } from '$lib/audio/manager.svelte.js';
     import { cache } from '$lib/stores/cache.svelte.js';
-    import { menu } from '$lib/stores/menu.svelte.js';
 
     import { onMount } from 'svelte';
     import { slide } from 'svelte/transition';
-    import toast from 'svelte-french-toast';
 
     let { data, children } = $props();
-    let avatar = $state(null);
-
-    let menuButton = $state(null);
-    let menuVisible = $state(null);
-    let menuActions = $derived.by(() => {
-        const serverGroup = [
-            {
-                icon: ArrowClockwise,
-                label: 'Refresh',
-                handler: () => {
-                    toast.promise(cache.fetch(), {
-                        loading: 'Refreshing library...',
-                        success: 'Library successfully refreshed!',
-                        error: 'Failed to refresh library.'
-                    });
-                }
-            },
-            {
-                icon: SignOut,
-                label: 'Logout',
-                handler: () => {
-                    database.clearLogin();
-                    window.location.reload();
-                }
-            }
-        ];
-        return [serverGroup].filter((g) => g.length > 0);
-    });
 
     onMount(async () => {
         audio.restore();
-        avatar = await getAvatar(session.username);
     });
 
     // Navigation management
@@ -126,33 +91,16 @@
         <!-- Main Content Area -->
         <div class="bg-grain relative flex flex-1 overflow-hidden">
             <!-- Sidebar -->
-            <div class="flex w-sidebar flex-col select-none">
+            <div class="flex flex-col select-none">
                 <Sidebar />
             </div>
 
             <!-- Main Panel OR Fullscreen Player -->
             <div class="relative flex min-w-0 flex-1 flex-col bg-surface-30">
                 <!-- Top Bar -->
-                <header class="flex h-topbar items-center justify-between px-8">
+                <header class="flex h-topbar items-center gap-4 px-8">
+                    <img src={logo} alt="Mist" class="size-[3rem] shrink-0 select-none" />
                     <SearchBar />
-
-                    <div class="flex items-center select-none">
-                        <span class="mr-4 text-lg font-semibold">{session.username}</span>
-                        <button
-                            bind:this={menuButton}
-                            class="inline-flex size-[3rem] cursor-pointer items-center justify-center rounded-full outline outline-2 outline-transparent transition-colors hover:outline-primary-20"
-                            onclick={(e) => {
-                                e.stopPropagation();
-                                menu.openFromElement(menuButton, menuActions);
-                            }}
-                        >
-                            <FadeImage
-                                src={avatar}
-                                alt="Avatar"
-                                class="rounded-full object-cover"
-                            />
-                        </button>
-                    </div>
                 </header>
 
                 <!-- Scrollable Content -->

@@ -7,6 +7,7 @@
     /* Layout elements */
     --spacing-topbar: 4.5rem;
     --spacing-sidebar: 5rem;
+    --spacing-sidebar-expanded: 14rem;
     --spacing-player: 7rem;
     --spacing-queue: 24rem;
     --spacing-cover-header: 14rem;
