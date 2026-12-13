@@ -38,96 +38,30 @@
         queueIds = null,
         index = 0,
         variant = 'album',
-        columns = ['track', 'title', 'duration', 'quality', 'rating', 'starred', 'actions']
+        columns = ['track', 'title', 'duration', 'quality', 'rating', 'starred', 'actions'],
+        selection = null,
+        buildMenu
     } = $props();
-
-    let track = $derived(cache.tracks.get(trackId));
-    let hovered = $state(false);
-    let loaded = $state(false);
 
     /* Identified elements */
     let rowEl = $state(null);
     let buttonEl = $state(null);
 
-    /* Actions */
-    let menuActions = $derived.by(() => {
-        const playGroup = [{ icon: Play, label: 'Play', handler: onDoubleClick }];
-        const queueGroup = [
-            {
-                icon: ArrowBendUpRight,
-                label: 'Queue next',
-                handler: () => audio.setQueueNext(track.id)
-            },
-            {
-                icon: ListPlus,
-                label: 'Queue last',
-                handler: () => audio.setQueueLast(track.id)
-            }
-        ];
-        const playlistGroup = [
-            ...buildAddToPlaylistGroup(track.id, cache.playlists.has(sourceId)),
-            ...(cache.playlists.has(sourceId)
-                ? [
-                      {
-                          icon: TrashSimple,
-                          label: 'Remove from playlist',
-                          handler: () => {
-                              cache
-                                  .removeFromPlaylist(sourceId, index)
-                                  .then(() => invalidate(page.url));
-                          }
-                      }
-                  ]
-                : [])
-        ];
-        const metaGroup = [
-            ...(variant !== 'album'
-                ? [
-                      {
-                          icon: VinylRecord,
-                          label: 'Go to album',
-                          handler: () => goto(`/app/album/${track.albumId}`)
-                      }
-                  ]
-                : []),
-            {
-                icon: User,
-                label: 'Go to artist...',
-                children: [
-                    track.artistIds.map((a) => ({
-                        icon: User,
-                        label: a.name,
-                        handler: () => goto(`/app/artist/${a.id}`)
-                    }))
-                ]
-            },
-            {
-                icon: Broadcast,
-                label: "Track's radio",
-                handler: () => goto(`/app/track/${trackId}/radio`)
-            }
-        ];
-        const otherGroup = [
-            ...(variant !== 'queue' && cache.user.canDownload
-                ? [
-                      {
-                          icon: DownloadSimple,
-                          label: 'Download',
-                          handler: () => {
-                              window.location.href = download(track.id);
-                          }
-                      }
-                  ]
-                : []),
-            ...(variant === 'queue'
-                ? [{ icon: TrashSimple, label: 'Remove', handler: () => audio.remove(index) }]
-                : [])
-        ];
-
-        return [playGroup, queueGroup, playlistGroup, metaGroup, otherGroup].filter(
-            (g) => g.length > 0
-        );
-    });
+    let track = $derived(cache.tracks.get(trackId));
+    let hovered = $state(false);
+    let loaded = $state(false);
+    const isSelected = $derived(selection?.has(index) ?? false);
+    const bgColor = $derived(
+        variant === 'queue' && (isSelected || menu.isOpenFor(rowEl))
+            ? 'bg-surface-20'
+            : isSelected
+              ? 'bg-surface-10'
+              : variant === 'queue' && hovered
+                ? 'bg-surface-30'
+                : hovered
+                  ? 'bg-surface-20'
+                  : ''
+    );
 
     /** In 'queue' variant, check that index of track in queue matches played track index
      *  Else, check that ID of track matches played track ID
@@ -138,7 +72,14 @@
             : trackId === audioState.currentTrackId
     );
 
-    function onDoubleClick() {
+    function onclick(e) {
+        if (!selection) return;
+        /* Prevent selection changes when interacting with buttons */
+        if (e.target.closest('a, button, input')) return;
+        selection.click(index, e);
+    }
+
+    function ondblclick() {
         if (variant === 'queue') {
             audio.playIndex(index);
         } else {
@@ -163,14 +104,23 @@
     use:lazyLoad={() => (loaded = true)}
     onmouseenter={() => (hovered = true)}
     onmouseleave={() => (hovered = false)}
-    oncontextmenu={(e) => menu.openFromContext(e, menuActions, rowEl)}
-    ondblclick={onDoubleClick}
-    class="relative flex h-14 items-center rounded px-2"
+    onmousedown={(e) => {
+        if (e.shiftKey) e.preventDefault();
+    }}
+    oncontextmenu={(e) => menu.openFromContext(e, buildMenu(index), rowEl)}
+    {onclick}
+    {ondblclick}
+    class="relative my-1 flex h-13 items-center rounded px-2 select-none"
 >
     {#if loaded}
         <!-- Background effect when hovered -->
-        {#if hovered || menu.isOpenFor(rowEl)}
-            <div class="absolute inset-0 rounded bg-surface-10 shadow-sm shadow-surface-50"></div>
+        {#if isSelected || hovered || menu.isOpenFor(rowEl)}
+            <div
+                class="absolute inset-0 rounded transition-shadow {bgColor}
+                    {hovered || menu.isOpenFor(rowEl)
+                    ? 'shadow-[inset_0_0_12px_oklch(from_var(--primary-10)_l_c_h_/_1.0)]'
+                    : ''}"
+            ></div>
         {/if}
         <!-- Track number -->
         {#if columns.includes('track')}
@@ -210,10 +160,7 @@
             </div>
         {/if}
         {#if columns.includes('album')}
-            <div
-                class="z-10 min-w-0 flex-1 truncate pl-2 select-none"
-                title={track.album}
-            >
+            <div class="z-10 min-w-0 flex-1 truncate pl-2 select-none" title={track.album}>
                 <a href="/app/album/{track.albumId}" class="hover:underline">
                     {track.album}
                 </a>
@@ -225,7 +172,7 @@
             </div>
         {/if}
         {#if columns.includes('rating')}
-            <div class="z-10 flex w-[6rem] pl-4 items-center justify-center select-none">
+            <div class="z-10 flex w-[6rem] items-center justify-center pl-4 select-none">
                 <Rating id={track.id} size={'1rem'} hidden={!hovered} />
             </div>
         {/if}
@@ -242,16 +189,14 @@
             </div>
         {/if}
         {#if columns.includes('actions')}
-            <div
-                class="relative z-20 flex w-[2rem] items-center justify-center pt-1 select-none"
-            >
+            <div class="relative z-20 flex w-[2rem] items-center justify-center pt-1 select-none">
                 {#if hovered || menu.isOpenFor(rowEl)}
                     <button
                         bind:this={buttonEl}
                         class="cursor-pointer transition-colors hover:text-primary-10"
                         onclick={(e) => {
                             e.stopPropagation();
-                            menu.openFromElement(buttonEl, menuActions, rowEl);
+                            menu.openFromElement(buttonEl, buildMenu(index), rowEl);
                         }}
                     >
                         <DotsThreeVertical size={'1.5rem'} weight="bold" />

@@ -1,6 +1,7 @@
 <script>
     import { audio } from '$lib/audio/manager.svelte';
     import TrackRow from '$lib/components/tracks/TrackRow.svelte';
+    import { buildTrackMenu } from '$lib/components/ui/menu/actions/track';
     import { audioState } from '$lib/stores/audio.svelte';
     import { tick, untrack } from 'svelte';
 
@@ -75,7 +76,13 @@
                 {#each audioState.playQueue as trackId, i}
                     <li use:scrollRef={i}>
                         {#key trackId}
-                            <TrackRow {trackId} index={i} variant="queue" {columns} />
+                            <TrackRow
+                                {trackId}
+                                index={i}
+                                variant="queue"
+                                {columns}
+                                buildMenu={(idx) => buildTrackMenu({ trackId, index: idx, variant: 'queue' })}
+                            />
                         {/key}
                     </li>
                 {/each}
