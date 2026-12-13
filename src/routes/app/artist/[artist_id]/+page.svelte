@@ -22,6 +22,7 @@
     import { untrack } from 'svelte';
     import { fade } from 'svelte/transition';
     import ActionButton from '$lib/components/ui/ActionButton.svelte';
+    import Badge from '$lib/components/ui/Badge.svelte';
     import { goto } from '$app/navigation';
     import { sortByDateReleased } from '$lib/utils/sorting.js';
 
@@ -35,6 +36,7 @@
 
     let artist = $state(null);
     let biography = $state('');
+    let urls = $state([]);
     let albumsSorted = $state({
         main: [],
         singles: [],
@@ -47,6 +49,7 @@
     function clearState() {
         artist = null;
         biography = '';
+        urls = [];
         albumsSorted = {
             main: [],
             singles: [],
@@ -73,6 +76,13 @@
 
         const artistInfo = await api.getArtistInfo2(artist.id, { count: 8 });
         biography = artistInfo?.biography || '';
+        urls.push({title: 'MusicBrainz', link: artistInfo?.musicBrainzId ? `https://musicbrainz.org/artist/${artistInfo?.musicBrainzId}` : ''});
+        /* LastFM field doesn't necessary contains a LastFM link, e.g. on Navidrome with Listenbrainz as provider */
+        if (artistInfo?.lastFmUrl.includes('last.fm')) {
+            urls.push({title: 'LastFM', link: artistInfo?.lastFmUrl || ''});
+        } else {
+            urls.push({title: 'Website', link: artistInfo?.lastFmUrl || ''});
+        }
 
         // Sort albums by date (reversed, latest first)
         const albums = (
@@ -109,6 +119,11 @@
             {/snippet}
             {#snippet details()}
                 {artist.albumCount} releases
+                <div class="flex flex-wrap gap-2 pt-1">
+                    {#each urls as url}
+                        <Badge text={url.title} url={url.link} external={true} />
+                    {/each}
+                </div>
             {/snippet}
         </ItemHeader>
 

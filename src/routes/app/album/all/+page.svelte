@@ -15,7 +15,6 @@
     import FormattedArtists from '$lib/components/ui/FormattedArtists.svelte';
     import MultiSelect from '$lib/components/ui/MultiSelect.svelte';
     import Select from '$lib/components/ui/Select.svelte';
-    import { SvelteMap } from 'svelte/reactivity';
 
     const sortOptions = [
         { value: sortByArtist, label: 'Artist' },
